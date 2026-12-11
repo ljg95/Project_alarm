@@ -1,0 +1,96 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "brcm,bcm2712";
+
+    
+    // /경로에 alarm 노드 추가
+    fragment@0 {
+        target = <&rp1>;
+        __overlay__ {
+            #address-cells = <2>;
+            #size-cells = <2>;  
+            
+            alarm@c0400d0000 {
+                compatible = "my-alarm";
+
+                reg = <0xc0 0x400d0000 0x0 0x100>,	/* IO_BANK0 */
+				      <0xc0 0x400e0000 0x0 0x4000>,	/* SYS_RIO0 */
+				      <0xc0 0x400f0000 0x0 0x100>;	/* PADS_BANK0 */
+
+                interrupt-parent = <&rp1_gpio>;
+                interrupts = <24 3>, <26 3>, <5 2>, <6 2>, <13 2>;
+                interrupt-names = "echo-hand", "echo-door", "key1", "key2", "key3";
+
+                pwms = <&rp1_pwm0 2 3822256 0>;		/* PWM0 CH2(GPIO18), 기본 주기 261.63Hz(ns) */
+                pwm-names = "buzzer"; // PWM 이름 설정
+
+                // 출력장치
+                led-pins = <17 27 22>; // GPIO17(헤더 11번)을 LED GREEN으로 설정
+
+                // 센서자원
+                trigger-pins = <23 25>; // GPIO23(헤더 16번)을, GPIO25(헤더 22번)을 트리거로 설정
+                echo-pins = <24 26>; // GPIO24(헤더 18번)을, GPIO26(헤더 37번)을 에코 입력으로 설정
+                
+                // 입력자원
+                key-pins = <5 6 13>; // GPIO5(헤더 29번), GPIO6(헤더 31번), GPIO13(헤더 33번)을 키 입력으로 설정
+
+
+                // 동작파라미터
+                // 초음파 센서 동작
+
+                // 기본 초음파 센서 주기
+                poll-ms = <100>; // 초음파 센서 폴링 주기 설정
+                
+                // 문 통과 감지 초음파 센서 동작
+                door-trip-cm = <60>; // 초음파 센서 문 열림 감지 임계값 설정
+                door-block-count = <2>; // 초음파 센서 문 막힘 감지 횟수 설정
+                door-clear-count = <5>; // 초음파 센서 문 열림 감지 횟수 설정
+                
+                // 패턴감지 초음파 센서동작
+                zone-near-cm = <5 12>; // 초음파 센서 근접 감지 임계값 설정
+                zone-mid-cm = <18 28>; // 초음파 센서 중간 감지 임계값 설정
+                zone-far-cm = <36 48>; // 초음파 센서 먼 감지 임계값 설정
+                zone-none-cm = <60>; // 초음파 센서 감지 없음 임계값 설정
+                zone-stable = <4 6>; // 초음파 센서 안정 감지 임계값 설정
+                zone-empty-count = <3>; // 초음파 센서 감지 없음 횟수 설정
+                
+                // 대기중 초음파 센서 동작
+                wake-cm = <60>; // 초음파 센서 웨이크업 감지 임계값 설정
+                wake-count = <2>; // 초음파 센서 웨이크업 감지 횟수 설정
+                wake-poll-ms = <200>; // 초음파 센서 웨이크업 폴링 주기 설정
+
+                // 키 동작
+                debounce-ms = <20>; // 버튼 디바운스 시간 설정
+                // led 동작
+                alarm-blink-ms = <200>; // 알람 LED 깜빡임 주기 설정
+                // buzzer 동작
+                beep-ms = <100>; // 알람 비프음 주기 설정
+
+            };
+        };
+    };
+
+    // GPIO18(헤더 12번)을 PWM0 채널 2 기능으로 설정
+    fragment@1 {
+		target = <&rp1_gpio>;
+		__overlay__ {
+			alarm_pwm_pins: alarm_pwm_pins {
+				pins = "gpio18";
+				function = "pwm0";
+				bias-disable;
+			};
+		};
+	};
+
+    // RP1 PWM0 컨트롤러 활성화
+    fragment@2 {
+        target = <&rp1_pwm0>;
+        __overlay__ {
+            pinctrl-names = "default";
+            pinctrl-0 = <&alarm_pwm_pins>;
+            status = "okay";
+        };
+    };
+};
