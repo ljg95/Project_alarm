@@ -44,14 +44,14 @@
                 poll-ms = <100>; // 초음파 센서 폴링 주기 설정
                 
                 // 문 통과 감지 초음파 센서 동작
-                door-trip-cm = <60>; // 초음파 센서 문 열림 감지 임계값 설정
+                door-trip-cm = <10>; // 초음파 센서 문 열림 감지 임계값 설정
                 door-block-count = <2>; // 초음파 센서 문 막힘 감지 횟수 설정
                 door-clear-count = <5>; // 초음파 센서 문 열림 감지 횟수 설정
                 
                 // 패턴감지 초음파 센서동작
-                zone-near-cm = <3 16>;      // 폭 13
-                zone-mid-cm  = <20 33>;     // 완충 4
-                zone-far-cm  = <37 52>;     // 완충 4
+                zone-near-cm = <3 18>;      // 폭 15
+                zone-mid-cm  = <21 39>;     // 폭 18 (완충 3)
+                zone-far-cm  = <42 60>;     // 폭 18 (완충 3)
                 zone-none-cm = <60>;
                 zone-stable = <4 6>; // 초음파 센서 안정 감지 임계값 설정
                 zone-empty-count = <3>; // 초음파 센서 감지 없음 횟수 설정
