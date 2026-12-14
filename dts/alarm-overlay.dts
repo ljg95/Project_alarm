@@ -49,10 +49,10 @@
                 door-clear-count = <5>; // 초음파 센서 문 열림 감지 횟수 설정
                 
                 // 패턴감지 초음파 센서동작
-                zone-near-cm = <5 12>; // 초음파 센서 근접 감지 임계값 설정
-                zone-mid-cm = <18 28>; // 초음파 센서 중간 감지 임계값 설정
-                zone-far-cm = <36 48>; // 초음파 센서 먼 감지 임계값 설정
-                zone-none-cm = <60>; // 초음파 센서 감지 없음 임계값 설정
+                zone-near-cm = <3 16>;      // 폭 13
+                zone-mid-cm  = <20 33>;     // 완충 4
+                zone-far-cm  = <37 52>;     // 완충 4
+                zone-none-cm = <60>;
                 zone-stable = <4 6>; // 초음파 센서 안정 감지 임계값 설정
                 zone-empty-count = <3>; // 초음파 센서 감지 없음 횟수 설정
                 
